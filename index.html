@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>PawTag · Identificación NFC</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <svg viewBox="0 0 40 40" width="36" aria-hidden="true" fill="currentColor">
+      <ellipse cx="6" cy="16" rx="4" ry="6" transform="rotate(-25 6 16)"/>
+      <ellipse cx="14" cy="8" rx="4" ry="6"/>
+      <ellipse cx="26" cy="8" rx="4" ry="6"/>
+      <ellipse cx="34" cy="16" rx="4" ry="6" transform="rotate(25 34 16)"/>
+      <path d="M9 26Q20 7 31 26C39 39 25 36 20 34S1 40 9 26"/>
+    </svg>
+    PawTag
+  </header>
+  <main aria-live="polite">
+    <section id="welcome">
+      <svg viewBox="0 0 480 248" aria-hidden="true" class="scene">
+        <path fill="#c8ede0" d="M0 0H480V248H0Z"/>
+        <circle fill="#fff4b8" cx="360" cy="71" r="39"/>
+        <path fill="#fff" d="M42 79a16 16 0 0 1 18-17 26 26 0 0 1 50 0 17 17 0 0 1 22 17Z"/>
+        <path fill="#8bd3b1" d="M0 145Q98 134 235 207Q420 112 480 133V248H0"/>
+        <path fill="#53b596" d="M0 185Q156 226 311 184T480 190V248H0"/>
+        <g stroke="#433127" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+          <path fill="#f6b451" d="M141 256Q148 203 185 179H295Q332 203 339 256"/>
+          <path fill="#fff4d7" stroke="none" d="M196 191L219 256H261L284 191"/>
+          <path fill="#128475" d="M170 173Q240 192 310 173L306 207Q240 230 174 207Z"/>
+          <circle fill="#ffda61" cx="240" cy="228" r="16"/>
+          <path fill="#f6b451" d="M154 126Q145 39 228 39L222 27Q242 26 254 40Q338 39 326 126C354 230 126 230 154 126Z"/>
+          <path fill="#bd692f" d="M182 57C147 48 85 132 117 152Q155 177 164 118ZM298 57C333 48 395 132 363 152Q325 177 316 118Z"/>
+          <ellipse fill="#fff4d7" stroke="none" cx="240" cy="153" rx="58" ry="39"/>
+          <path fill="#f78482" d="M221 153V168A19 19 0 0 0 259 168V153Z"/>
+          <path fill="#fff4d7" d="M205 147Q216 168 240 149Q264 168 275 147" />
+          <path fill="#433127" d="M240 144C219 132 220 122 240 123S261 132 240 144"/>
+          <path d="M240 144V149M192 91l9-4M288 91l-9-4"/>
+          <g fill="#433127"><ellipse cx="200" cy="111" rx="5" ry="7"/><ellipse cx="280" cy="111" rx="5" ry="7"/></g>
+        </g>
+        <path stroke="#126958" stroke-width="5" fill="none" stroke-linecap="round" d="M365 210q8 14 0 28m12-35q13 21 0 42m12-50q18 29 0 58"/>
+      </svg>
+      <div class="content">
+        <span class="badge">Identificación NFC</span>
+        <h1>Placas inteligentes para mascotas</h1>
+        <p>Acerca tu teléfono con NFC activado a la placa PawTag. Toca la notificación para ver el perfil de la mascota y contactar a su familia.</p>
+        <noscript>Activa JavaScript para consultar el perfil.</noscript>
+      </div>
+    </section>
+    <article id="profile" hidden>
+      <div class="identity">
+        <img alt="">
+        <h1></h1>
+        <p id="description"></p>
+      </div>
+      <div class="content">
+        <p class="lost" hidden>¡Estoy perdido! Ayúdame a volver a casa</p>
+        <h2 id="owner"></h2>
+        <div class="actions">
+          <a id="chat">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 17a10 10 0 1 1 3 3l-5 2Z"/>
+              <path fill="currentColor" stroke="none" d="M8 6q-3 2 0 7t8 5q3-1 2-3l-3-1.6-1.5 1.5q-3-1.3-4-4L11 9 9.5 6Z"/>
+            </svg>
+            Escribir por WhatsApp
+          </a>
+          <button id="locate" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>Enviar mi ubicación actual por WhatsApp</span>
+          </button>
+          <a id="call">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path id="phone-icon" d="M3 3h5l2 5-3 2q2 5 7 7l2-3 5 2v5C11 23 1 13 3 3Z"/>
+            </svg>
+            Llamar
+          </a>
+        </div>
+      </div>
+      <section class="care">
+        <h2>Cuidados y salud</h2>
+        <dl>
+          <div><dt>Alergias</dt><dd id="alergias"></dd></div>
+          <div><dt>Dieta</dt><dd id="dieta"></dd></div>
+          <div><dt>Notas médicas</dt><dd id="notas_medicas"></dd></div>
+          <div><dt>Comportamiento</dt><dd id="comportamiento"></dd></div>
+        </dl>
+        <div class="clinic">
+          <h3>Veterinario</h3>
+          <p id="clinic-name"></p>
+          <a id="vet">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#phone-icon"/></svg>
+            Llamar al veterinario
+          </a>
+        </div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

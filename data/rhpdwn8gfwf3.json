@@ -1,0 +1,17 @@
+{
+  "nombre": "Luna",
+  "especie": "Gato",
+  "raza": "Doméstico de pelo corto",
+  "edad": "2 años",
+  "foto": "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=960&fit=crop&auto=format",
+  "estado_perdido": false,
+  "dueno_nombre": "Andrés Vega",
+  "whatsapp": "12025550144",
+  "telefono": "+1 202 555 0144",
+  "veterinario_nombre": "Consultorio Bigotes",
+  "veterinario_telefono": "+1 202 555 0145",
+  "alergias": "Ninguna conocida",
+  "dieta": "Comida húmeda para gatos adultos",
+  "notas_medicas": "Está esterilizada y tiene microchip.",
+  "comportamiento": "Se esconde cuando ve personas nuevas. Prefiere acercarse por su cuenta."
+}

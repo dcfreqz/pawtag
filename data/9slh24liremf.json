@@ -1,0 +1,17 @@
+{
+  "nombre": "Bruno",
+  "especie": "Perro",
+  "raza": "Golden retriever",
+  "edad": "4 años",
+  "foto": "https://images.unsplash.com/photo-1552053831-71594a27632d?w=960&fit=crop&auto=format",
+  "estado_perdido": true,
+  "dueno_nombre": "Daniela Ruiz",
+  "whatsapp": "12025550142",
+  "telefono": "+1 202 555 0142",
+  "veterinario_nombre": "Clínica Huellas",
+  "veterinario_telefono": "+1 202 555 0143",
+  "alergias": "Pollo",
+  "dieta": "Alimento seco de salmón",
+  "notas_medicas": "Tiene una lesión antigua en la pata trasera izquierda.",
+  "comportamiento": "Es sociable y responde a su nombre. Los ruidos fuertes lo asustan."
+}
