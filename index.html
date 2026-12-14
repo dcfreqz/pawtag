@@ -21,6 +21,7 @@
     PawTag
   </header>
   <main aria-live="polite">
+    <p id="confirmation" role="status" hidden>¡Cambios guardados!</p>
     <section id="welcome">
       <svg viewBox="0 0 480 248" aria-hidden="true" class="scene">
         <path fill="#c8ede0" d="M0 0H480V248H0Z"/>
@@ -59,6 +60,7 @@
       </div>
       <div class="content">
         <p class="lost" hidden>¡Estoy perdido! Ayúdame a volver a casa</p>
+        <p id="reward" hidden></p>
         <h2 id="owner"></h2>
         <div class="actions">
           <a id="chat">
@@ -100,7 +102,51 @@
           </a>
         </div>
       </section>
+      <button id="edit" type="button" aria-haspopup="dialog">¿Eres el dueño? Editar perfil o reportar pérdida</button>
     </article>
   </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="owner-form" autocomplete="off">
+      <div class="editor-bar">
+        <h2 id="editor-title">Editar perfil</h2>
+        <button id="close" type="button" aria-label="Cerrar sin guardar">×</button>
+      </div>
+      <div class="fields">
+        <label>PIN de 4 dígitos
+          <input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required
+                 title="Ingresa los 4 dígitos de tu PIN" autocomplete="off" autofocus>
+        </label>
+        <label class="switch">Mascota perdida
+          <input type="checkbox" role="switch" name="estado_perdido">
+        </label>
+        <label>Mensaje de recompensa o aviso urgente
+          <textarea name="mensaje_recompensa" rows="2"></textarea>
+          <small>Solo se mostrará si marcas la mascota como perdida.</small>
+        </label>
+        <h3>Datos de la mascota</h3>
+        <label>Edad<input name="edad"></label>
+        <label>Foto (URL o ruta)<input name="foto" placeholder="img/bruno.jpg"></label>
+        <h3>Contacto del dueño</h3>
+        <label>Nombre del dueño<input name="dueno_nombre"></label>
+        <label>WhatsApp con código de país
+          <input name="whatsapp" type="tel" required pattern="[+\s]*[0-9][0-9\s+]*"
+                 title="Usa el código de país y el número, por ejemplo 593999999999">
+        </label>
+        <label>Teléfono<input name="telefono" type="tel"></label>
+        <h3>Cuidados y salud</h3>
+        <label>Alergias<textarea name="alergias" rows="2"></textarea></label>
+        <label>Dieta<textarea name="dieta" rows="2"></textarea></label>
+        <label>Notas médicas<textarea name="notas_medicas" rows="3"></textarea></label>
+        <label>Comportamiento<textarea name="comportamiento" rows="3"></textarea></label>
+        <h3>Veterinario</h3>
+        <label>Nombre del veterinario o clínica<input name="veterinario_nombre"></label>
+        <label>Teléfono del veterinario<input name="veterinario_telefono" type="tel"></label>
+      </div>
+      <div class="save-bar">
+        <p id="save-error" role="alert"></p>
+        <button id="save" type="submit">Guardar cambios</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>

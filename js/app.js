@@ -1,6 +1,26 @@
+const SUPABASE_URL = 'https://yikvcmxyjdzelfopteah.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_MMSb1wy0sSzsvKIPBhjKsQ_jb2-aCf8';
+
 const welcome = document.querySelector('#welcome');
 const profile = document.querySelector('#profile');
 const id = new URLSearchParams(location.search).get('id');
+const editor = document.querySelector('#editor');
+const form = document.querySelector('#owner-form');
+const pin = document.querySelector('#pin');
+const save = document.querySelector('#save');
+const closeEditor = document.querySelector('#close');
+const saveError = document.querySelector('#save-error');
+const confirmation = document.querySelector('#confirmation');
+
+async function rpc(name, params) {
+  const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY },
+    body: JSON.stringify(params)
+  });
+  if (!response.ok) throw new Error('HTTP ' + response.status);
+  return response.json();
+}
 
 function showMessage(title, message) {
   welcome.querySelector('h1').textContent = title;
@@ -48,9 +68,15 @@ function renderProfile(pet) {
   const photo = profile.querySelector('img');
   photo.onerror = () => { photo.hidden = true; };
   photo.alt = 'Foto de ' + pet.nombre;
-  photo.src = pet.foto;
+  photo.hidden = !pet.foto;
+  if (pet.foto) photo.src = pet.foto;
+  else photo.removeAttribute('src');
 
-  profile.querySelector('.lost').hidden = pet.estado_perdido !== true;
+  const lost = pet.estado_perdido === true;
+  profile.querySelector('.lost').hidden = !lost;
+  const reward = document.querySelector('#reward');
+  reward.textContent = lost ? (pet.mensaje_recompensa ?? '').trim() : '';
+  reward.hidden = !reward.textContent;
   profile.querySelector('h1').textContent = pet.nombre;
   document.querySelector('#description').textContent = [pet.raza, pet.especie, pet.edad].join(' · ');
   document.querySelector('#owner').textContent = 'Contactar a ' + pet.dueno_nombre;
@@ -64,10 +90,66 @@ function renderProfile(pet) {
   }
   setPhone('#vet', pet.veterinario_telefono);
   document.querySelector('#clinic-name').textContent = pet.veterinario_nombre;
+  document.querySelector('#edit').onclick = () => openEditor(pet);
   document.title = pet.nombre + ' · PawTag';
   welcome.hidden = true;
   profile.hidden = false;
 }
+
+function openEditor(pet) {
+  confirmation.hidden = true;
+  saveError.textContent = '';
+  pin.value = '';
+  for (const field of form.querySelectorAll('[name]')) {
+    if (field.type === 'checkbox') field.checked = pet[field.name] === true;
+    else field.value = pet[field.name] ?? '';
+  }
+  editor.showModal();
+  form.querySelector('.fields').scrollTop = 0;
+}
+
+closeEditor.onclick = () => editor.close();
+editor.addEventListener('cancel', event => {
+  if (save.disabled) event.preventDefault();
+});
+editor.addEventListener('close', () => { pin.value = ''; });
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (save.disabled) return;
+  const datos = Object.fromEntries(new FormData(form));
+  datos.estado_perdido = form.elements.estado_perdido.checked;
+  datos.whatsapp = datos.whatsapp.replace(/[+\s]/g, '');
+
+  saveError.textContent = '';
+  save.disabled = closeEditor.disabled = true;
+  form.querySelector('.fields').inert = true;
+  save.textContent = 'Guardando…';
+  try {
+    const updated = await rpc('actualizar_mascota', {
+      p_id: id, p_pin: pin.value, p_datos: datos
+    });
+    if (updated === false) {
+      saveError.textContent = 'PIN incorrecto. Verifica tus 4 dígitos e intenta de nuevo.';
+      pin.value = '';
+      return;
+    }
+    if (updated !== true) throw new Error('Respuesta inesperada');
+    editor.close();
+    profile.hidden = true;
+    welcome.hidden = false;
+    confirmation.hidden = false;
+    window.scrollTo(0, 0);
+    await loadProfile();
+  } catch {
+    saveError.textContent = 'No se pudieron guardar los cambios. Comprueba tu conexión e intenta de nuevo.';
+  } finally {
+    save.disabled = closeEditor.disabled = false;
+    form.querySelector('.fields').inert = false;
+    save.textContent = 'Guardar cambios';
+    if (editor.open && !pin.value) pin.focus();
+  }
+});
 
 function showTagError() {
   showMessage('Placa no registrada o enlace inválido', 'Vuelve a escanear la placa o comprueba el enlace.');
@@ -79,9 +161,10 @@ async function loadProfile() {
 
   showMessage('Cargando perfil…', '');
   try {
-    const response = await fetch(`data/${id}.json`, { cache: 'no-store' });
-    if (!response.ok) return showTagError();
-    renderProfile(await response.json());
+    const result = await rpc('obtener_mascota', { p_id: id });
+    const pet = Array.isArray(result) ? result[0] : result;
+    if (!pet?.nombre) return showTagError();
+    renderProfile(pet);
   } catch {
     showTagError();
   }
